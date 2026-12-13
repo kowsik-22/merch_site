@@ -17,9 +17,9 @@ export default function Home() {
 
       <section
         id="collection"
-        className="mx-auto max-w-7xl px-6 pb-32 pt-8 sm:px-10 lg:px-16"
+        className="relative z-10 mx-auto max-w-7xl px-6 pb-32 pt-12 sm:px-10 lg:px-16"
       >
-        <div className="flex flex-wrap justify-center gap-10 sm:justify-between">
+        <div className="flex flex-wrap justify-center gap-10">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

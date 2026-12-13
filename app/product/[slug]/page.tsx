@@ -66,7 +66,7 @@ export default function ProductDetailPage() {
                     src={thumb}
                     alt={`${product.name} view ${i + 1}`}
                     fill
-                    className="object-cover"
+                    className="object-contain p-1"
                     unoptimized
                   />
                 </button>
@@ -77,7 +77,7 @@ export default function ProductDetailPage() {
                 src={selectedImage}
                 alt={product.name}
                 fill
-                className="object-cover"
+                className="object-contain p-2"
                 unoptimized
                 priority
               />

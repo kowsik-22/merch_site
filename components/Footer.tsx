@@ -3,7 +3,7 @@ import Link from "next/link";
 const SOCIALS = [
   {
     name: "Instagram",
-    href: "https://instagram.com/graphique", // TODO: replace with your real handle
+    href: "https://www.instagram.com/graphique.nitt/", // TODO: replace with your real handle
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
         <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.6" />
@@ -13,28 +13,14 @@ const SOCIALS = [
     ),
   },
   {
-    name: "Twitter / X",
-    href: "https://x.com/graphique", // TODO: replace with your real handle
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M4 4l7.5 9.5L4.5 20h2.2l6-6.8 4.6 6.8H21l-7.8-10L20 4h-2.2l-5.6 6.3L7.8 4H4z"
-          fill="currentColor"
-        />
-      </svg>
-    ),
+    name: "Behance",
+    href: "https://www.behance.net/graphiqnittri", // TODO: replace with your real handle
+    icon: <span className="text-[15px] font-extrabold leading-none">B&#275;</span>,
   },
   {
-    name: "Facebook",
-    href: "https://facebook.com/graphique", // TODO: replace with your real handle
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M14 9h2.5V6H14c-1.9 0-3.5 1.6-3.5 3.5V12H8v3h2.5v6h3v-6H16l.5-3h-3V9.7c0-.4.3-.7.5-.7z"
-          fill="currentColor"
-        />
-      </svg>
-    ),
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/graphiquenitt/", // TODO: replace with your real handle
+    icon: <span className="text-[15px] font-extrabold leading-none">in</span>,
   },
 ];
 
@@ -56,10 +42,6 @@ export default function Footer() {
         <div>
           <p className="text-[22px] font-extrabold tracking-[3px] text-cyan-accent">
             GRAPHIQUE MERCH
-          </p>
-          <p className="mt-3 max-w-xs text-[14px] leading-relaxed text-white/70">
-            Wear the Graphique universe — cosmic-inspired merchandise for
-            creators, dreamers, and visual storytellers.
           </p>
           <div className="mt-5 flex gap-4">
             {SOCIALS.map((social) => (
@@ -100,7 +82,6 @@ export default function Footer() {
             CONTACT
           </p>
           <ul className="mt-4 flex flex-col gap-3 text-[14px] text-white/70">
-            {/* TODO: replace with your real contact details */}
             <li>
               <a href="mailto:hello@graphique.com" className="transition-colors hover:text-cyan-accent">
                 hello@graphique.com
@@ -108,16 +89,12 @@ export default function Footer() {
             </li>
             <li>
               <a href="tel:+911234567890" className="transition-colors hover:text-cyan-accent">
-                +91 12345 67890
+                +91 70107 48993
               </a>
             </li>
-            <li>Chennai, India</li>
+            <li>Trichy, India</li>
           </ul>
         </div>
-      </div>
-
-      <div className="mx-auto mt-14 max-w-7xl border-t border-white/10 pt-6 text-center text-[12px] text-white/40">
-        © {new Date().getFullYear()} Graphique Merch. All rights reserved.
       </div>
     </footer>
   );

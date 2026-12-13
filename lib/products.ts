@@ -13,27 +13,28 @@ export type Product = {
   sizes: string[];
   defaultSize: string;
   color: string;
+  enabled: boolean; // set to false to hide a product from the whole site
 };
 
-// NOTE: these image URLs are temporary Figma CDN links (expire ~7 days from export).
-// Before deploying, download them and move to /public, then update the `image`,
-// `detailImage`, and `thumbnails` fields below to local paths.
-export const products: Product[] = [
+// Images live in /public/products (see IMAGES.md for the exact filenames).
+const allProducts: Product[] = [
   {
     id: "core-tee",
+    enabled: true,
     slug: "graphique-cosmic-t-shirt",
     name: "GRAPHIQUE CORE TEE",
     priceInRupees: 599,
     badge: "LIMITED",
     image:
-      "https://www.figma.com/api/mcp/asset/68a53529-4c72-470f-9959-73dc89906366.png",
+      "/products/core-tee-front.png",
     imageWidth: 211,
     imageHeight: 318,
     rotateDeg: -13,
     detailImage:
-      "https://www.figma.com/api/mcp/asset/c6a4a161-3c62-4c7e-8210-3af730437201.png",
+      "/products/core-tee-front.png",
     thumbnails: [
-      "https://www.figma.com/api/mcp/asset/c6a4a161-3c62-4c7e-8210-3af730437201.png",
+      "/products/core-tee-front.png",
+      "/products/core-tee-back.png",
     ],
     sizes: ["S", "M", "L", "XL", "XXL"],
     defaultSize: "M",
@@ -41,22 +42,22 @@ export const products: Product[] = [
   },
   {
     id: "hoodie",
+    enabled: false,
     slug: "cosmic-orbit-hoodie",
     name: "GRAPHIQUE COSMIC HOODIE",
     priceInRupees: 1999,
     badge: "BEST SELLER",
     image:
-      "https://www.figma.com/api/mcp/asset/268cc4a9-9cfd-462d-a9e4-2aecefc27120.png",
+      "/products/hoodie-card.png",
     imageWidth: 202,
     imageHeight: 336,
     rotateDeg: -4,
     detailImage:
-      "https://www.figma.com/api/mcp/asset/644b9018-8763-41a1-9b26-dab1aa7acd58.png",
+      "/products/hoodie-detail.png",
     thumbnails: [
-      "https://www.figma.com/api/mcp/asset/644b9018-8763-41a1-9b26-dab1aa7acd58.png",
-      "https://www.figma.com/api/mcp/asset/e1480028-6c6a-441f-979a-31a442bda7f2.png",
-      "https://www.figma.com/api/mcp/asset/54885c2b-f41c-41e1-a0c2-aa7a6cac897b.png",
-      "https://www.figma.com/api/mcp/asset/c6a4a161-3c62-4c7e-8210-3af730437201.png",
+      "/products/hoodie-detail.png",
+      "/products/hoodie-thumb-2.png",
+      "/products/hoodie-thumb-3.png",
     ],
     sizes: ["S", "M", "L", "XL", "XXL"],
     defaultSize: "M",
@@ -64,19 +65,20 @@ export const products: Product[] = [
   },
   {
     id: "stickers",
+    enabled: false,
     slug: "graphique-stickers",
     name: "GRAPHIQUE STICKERS",
     priceInRupees: 199,
     badge: "NEW DESIGNS",
     image:
-      "https://www.figma.com/api/mcp/asset/2d391736-401b-4738-8064-e94f769a00ad.png",
+      "/products/stickers.png",
     imageWidth: 157,
     imageHeight: 261,
     rotateDeg: 8,
     detailImage:
-      "https://www.figma.com/api/mcp/asset/2d391736-401b-4738-8064-e94f769a00ad.png",
+      "/products/stickers.png",
     thumbnails: [
-      "https://www.figma.com/api/mcp/asset/2d391736-401b-4738-8064-e94f769a00ad.png",
+      "/products/stickers.png",
     ],
     sizes: ["ONE SIZE"],
     defaultSize: "ONE SIZE",
@@ -84,19 +86,20 @@ export const products: Product[] = [
   },
   {
     id: "cap",
+    enabled: false,
     slug: "graphique-cosmic-cap",
     name: "GRAPHIQUE COSMIC CAP",
     priceInRupees: 200,
     badge: "NEW",
     image:
-      "https://www.figma.com/api/mcp/asset/39818b14-7787-459d-a453-f5dff6fe4cde.png",
+      "/products/cap.png",
     imageWidth: 121,
     imageHeight: 121,
     rotateDeg: -4,
     detailImage:
-      "https://www.figma.com/api/mcp/asset/39818b14-7787-459d-a453-f5dff6fe4cde.png",
+      "/products/cap.png",
     thumbnails: [
-      "https://www.figma.com/api/mcp/asset/39818b14-7787-459d-a453-f5dff6fe4cde.png",
+      "/products/cap.png",
     ],
     sizes: ["ONE SIZE"],
     defaultSize: "ONE SIZE",
@@ -104,25 +107,30 @@ export const products: Product[] = [
   },
   {
     id: "tote-bag",
+    enabled: false,
     slug: "graphique-tote-bags",
     name: "GRAPHIQUE TOTE BAGS",
     priceInRupees: 599,
     badge: "NEW DESIGNS",
     image:
-      "https://www.figma.com/api/mcp/asset/e78e94c5-0111-491d-ad57-abe21830049f.png",
+      "/products/tote-bag.png",
     imageWidth: 121,
     imageHeight: 236,
     rotateDeg: -4,
     detailImage:
-      "https://www.figma.com/api/mcp/asset/e78e94c5-0111-491d-ad57-abe21830049f.png",
+      "/products/tote-bag.png",
     thumbnails: [
-      "https://www.figma.com/api/mcp/asset/e78e94c5-0111-491d-ad57-abe21830049f.png",
+      "/products/tote-bag.png",
     ],
     sizes: ["ONE SIZE"],
     defaultSize: "ONE SIZE",
     color: "COSMIC BLUE",
   },
 ];
+
+// Only enabled products appear anywhere on the site (home grid, product
+// pages, hero image). Flip `enabled` above when you add a new product.
+export const products: Product[] = allProducts.filter((p) => p.enabled);
 
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);

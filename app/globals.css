@@ -8,4 +8,5 @@ html {
 
 body {
   background-color: #010d20;
+  overflow-x: hidden;
 }

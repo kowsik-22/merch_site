@@ -7,7 +7,6 @@ import { useCart } from "@/lib/cart-context";
 const NAV_LINKS = [
   { label: "HOME", href: "/" },
   { label: "SHOP", href: "/#collection" },
-  { label: "COLLECTIONS", href: "/#collection" },
 ];
 
 export default function Navbar() {
