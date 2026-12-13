@@ -28,7 +28,7 @@ function OrderSuccessContent() {
           Order Confirmed
         </h1>
         <p className="mt-3 text-white/75">
-          Thanks for your order! A confirmation has been sent to your email.
+          Thanks for your order!
         </p>
         {orderId && (
           <p className="mt-4 text-[13px] text-white/50">

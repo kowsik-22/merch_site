@@ -22,10 +22,27 @@ type PendingOrder = {
   createdAt: string;
 };
 
-const REDIS_URL =
-  process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
-const REDIS_TOKEN =
-  process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
+// Vercel sometimes adds a random prefix to these variable names
+// (e.g. UPSTASH_KV_ABC_KV_REST_API_URL), so match by ending as well as by
+// the plain names.
+function findEnv(exactNames: string[], suffix: string): string | undefined {
+  for (const name of exactNames) {
+    if (process.env[name]) return process.env[name];
+  }
+  const key = Object.keys(process.env).find(
+    (k) => k.endsWith(suffix) && !k.includes("READ_ONLY") && process.env[k]
+  );
+  return key ? process.env[key] : undefined;
+}
+
+const REDIS_URL = findEnv(
+  ["UPSTASH_REDIS_REST_URL", "KV_REST_API_URL"],
+  "REST_API_URL"
+);
+const REDIS_TOKEN = findEnv(
+  ["UPSTASH_REDIS_REST_TOKEN", "KV_REST_API_TOKEN"],
+  "REST_API_TOKEN"
+);
 
 const USING_REDIS = !!REDIS_URL && !!REDIS_TOKEN;
 const TTL_SECONDS = 60 * 60 * 24; // pending orders auto-expire after 24h

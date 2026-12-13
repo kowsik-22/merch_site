@@ -83,12 +83,12 @@ export default function Footer() {
           </p>
           <ul className="mt-4 flex flex-col gap-3 text-[14px] text-white/70">
             <li>
-              <a href="mailto:hello@graphique.com" className="transition-colors hover:text-cyan-accent">
-                hello@graphique.com
+              <a href="mailto:core@graphique.club" className="transition-colors hover:text-cyan-accent">
+                core@graphique.club
               </a>
             </li>
             <li>
-              <a href="tel:+911234567890" className="transition-colors hover:text-cyan-accent">
+              <a href="tel:+917010748993" className="transition-colors hover:text-cyan-accent">
                 +91 70107 48993
               </a>
             </li>

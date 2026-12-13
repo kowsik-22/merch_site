@@ -19,11 +19,11 @@ export type Product = {
 // Images live in /public/products (see IMAGES.md for the exact filenames).
 const allProducts: Product[] = [
   {
-    id: "core-tee",
+    id: "doom-tee",
     enabled: true,
-    slug: "graphique-cosmic-t-shirt",
-    name: "GRAPHIQUE CORE TEE",
-    priceInRupees: 599,
+    slug: "doomsday-oversized-tee",
+    name: "DOOMSDAY OVERSIZED TEE",
+    priceInRupees: 475,
     badge: "LIMITED",
     image:
       "/products/core-tee-front.png",
@@ -100,27 +100,6 @@ const allProducts: Product[] = [
       "/products/cap.png",
     thumbnails: [
       "/products/cap.png",
-    ],
-    sizes: ["ONE SIZE"],
-    defaultSize: "ONE SIZE",
-    color: "COSMIC BLUE",
-  },
-  {
-    id: "tote-bag",
-    enabled: false,
-    slug: "graphique-tote-bags",
-    name: "GRAPHIQUE TOTE BAGS",
-    priceInRupees: 599,
-    badge: "NEW DESIGNS",
-    image:
-      "/products/tote-bag.png",
-    imageWidth: 121,
-    imageHeight: 236,
-    rotateDeg: -4,
-    detailImage:
-      "/products/tote-bag.png",
-    thumbnails: [
-      "/products/tote-bag.png",
     ],
     sizes: ["ONE SIZE"],
     defaultSize: "ONE SIZE",
