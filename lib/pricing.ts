@@ -6,10 +6,13 @@ export type PricedLine = {
   priceInRupees: number;
 };
 
+type Combo = { quantity: number; priceInRupees: number };
+
 // Works out what the customer actually pays. Combo offers (e.g. "any 2 for
 // ₹969") are counted per product across ALL sizes, so one M and one L T-shirt
 // still count as 2. Used by the cart, checkout, and the server, so the number
-// the customer sees is the number that gets charged.
+// the customer sees is the number that gets charged. If a product has no
+// comboOffer in lib/products.ts, it is simply price x quantity.
 export function calculateOrderTotal(lines: PricedLine[]) {
   const groups = new Map<string, { quantity: number; unit: number }>();
   for (const line of lines) {
@@ -23,7 +26,8 @@ export function calculateOrderTotal(lines: PricedLine[]) {
   groups.forEach(({ quantity, unit }, productId) => {
     subtotal += unit * quantity;
 
-    const combo = products.find((p) => p.id === productId)?.comboOffer;
+    const product = products.find((p) => p.id === productId);
+    const combo = (product as unknown as { comboOffer?: Combo } | undefined)?.comboOffer;
     if (combo && combo.quantity > 1) {
       const bundles = Math.floor(quantity / combo.quantity);
       const rest = quantity % combo.quantity;
