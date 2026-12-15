@@ -19,7 +19,7 @@ const emptyCustomer: CustomerDetails = {
 };
 
 export default function CheckoutPage() {
-  const { items, subtotal } = useCart();
+  const { items, savings, total } = useCart();
   const router = useRouter();
 
   const [customer, setCustomer] = useState<CustomerDetails>(emptyCustomer);
@@ -81,7 +81,7 @@ export default function CheckoutPage() {
           email: customer.email,
           contact: customer.phone,
         },
-        theme: { color: "#00e5ff" },
+        theme: { color: "#39ff88" },
         handler: async (response: {
           razorpay_order_id: string;
           razorpay_payment_id: string;
@@ -192,10 +192,18 @@ export default function CheckoutPage() {
                     </div>
                   ))}
                 </div>
+
+                {savings > 0 && (
+                  <div className="mt-4 flex items-center justify-between text-[14px] text-cyan-accent">
+                    <span>Combo offer savings</span>
+                    <span>−₹{savings.toLocaleString("en-IN")}</span>
+                  </div>
+                )}
+
                 <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-5">
                   <span className="text-[19px] font-semibold text-white">Total</span>
                   <span className="text-[24px] font-bold text-white">
-                    ₹{subtotal.toLocaleString("en-IN")}
+                    ₹{total.toLocaleString("en-IN")}
                   </span>
                 </div>
 
@@ -208,7 +216,7 @@ export default function CheckoutPage() {
                 <button
                   onClick={handlePayment}
                   disabled={isProcessing}
-                  className="mt-6 flex h-[62px] w-full items-center justify-center gap-3 rounded-[16px] border-2 border-cyan-accent bg-black text-[18px] font-extrabold tracking-[0.6px] text-white shadow-[0_0_38px_rgba(0,229,255,0.4)] transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(0,229,255,0.7)] hover:brightness-125 disabled:opacity-60 disabled:hover:scale-100"
+                  className="mt-6 flex h-[62px] w-full items-center justify-center gap-3 rounded-[16px] border-2 border-cyan-accent bg-black text-[18px] font-extrabold tracking-[0.6px] text-white shadow-[0_0_38px_rgba(57,255,136,0.4)] transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(57,255,136,0.7)] hover:brightness-125 disabled:opacity-60 disabled:hover:scale-100"
                 >
                   {isProcessing ? "PROCESSING…" : "PAY SECURELY"}
                 </button>

@@ -39,21 +39,21 @@ export default function Hero({
           className="pointer-events-none absolute mix-blend-screen"
           style={{
             left: u(272), top: u(0), width: u(800), height: u(400),
-            background: "radial-gradient(closest-side, rgba(150,70,180,0.28), transparent)",
+            background: "radial-gradient(closest-side, rgba(40,140,80,0.28), transparent)",
           }}
         />
         <div
           className="pointer-events-none absolute mix-blend-screen"
           style={{
             left: u(549), top: u(164), width: u(800), height: u(400),
-            background: "radial-gradient(closest-side, rgba(36,107,255,0.16), transparent)",
+            background: "radial-gradient(closest-side, rgba(31,143,78,0.16), transparent)",
           }}
         />
         <div
           className="pointer-events-none absolute"
           style={{
             left: u(1154), top: u(529), width: u(650), height: u(180),
-            background: "radial-gradient(closest-side, rgba(0,229,200,0.35), transparent)",
+            background: "radial-gradient(closest-side, rgba(57,255,136,0.35), transparent)",
           }}
         />
 
@@ -70,7 +70,7 @@ export default function Hero({
             className="pointer-events-none absolute"
             style={{
               left: u(-226), top: u(446), width: u(1834), height: u(340),
-              background: "radial-gradient(ellipse at 50% 0%, rgba(30,80,150,0.30), transparent 70%)",
+              background: "radial-gradient(closest-side, rgba(20,110,60,0.30), transparent)",
             }}
           />
         )}
@@ -90,7 +90,7 @@ export default function Hero({
           className="absolute font-semibold"
           style={{
             left: u(214), top: u(437), width: u(886), fontSize: u(27), lineHeight: 1.3,
-            color: "rgba(143,166,200,0.86)",
+            color: "rgba(155,184,165,0.86)",
           }}
         >
           A collection of original designs, brought to life by the creative minds of Graphique. More than merch — it's creativity you can wear.
@@ -98,7 +98,7 @@ export default function Hero({
 
         <button
           onClick={onExploreCollection}
-          className="absolute flex items-center justify-center rounded-[28px] border-2 border-cyan-accent/90 bg-space-card font-bold text-[#84f2ff] shadow-[0_0_21px_2px_rgba(0,229,255,0.7),inset_0_0_9px_2px_rgba(255,255,255,0.99)] transition-all duration-200 hover:scale-105 hover:shadow-[0_0_35px_6px_rgba(0,229,255,0.9),inset_0_0_9px_2px_rgba(255,255,255,0.99)]"
+          className="absolute flex items-center justify-center rounded-[28px] border-2 border-cyan-accent/90 bg-space-card font-bold text-[#b6ffd1] shadow-[0_0_21px_2px_rgba(57,255,136,0.7),inset_0_0_9px_2px_rgba(255,255,255,0.99)] transition-all duration-200 hover:scale-105 hover:shadow-[0_0_35px_6px_rgba(57,255,136,0.9),inset_0_0_9px_2px_rgba(255,255,255,0.99)]"
           style={{
             left: u(223), top: u(562), width: u(326), height: u(61),
             fontSize: u(24), letterSpacing: u(0.48),
@@ -125,13 +125,13 @@ export default function Hero({
             <br />
             UNIVERSE
           </h2>
-          <p className="mt-5 max-w-xl text-[14px] font-semibold leading-[1.4] text-[#8fa6c8] sm:text-[18px]">
+          <p className="mt-5 max-w-xl text-[14px] font-semibold leading-[1.4] text-[#9bb8a5] sm:text-[18px]">
             EXPLORE THE LIMITED COSMIC-INSPIRED MERCHANDISE DESIGNED FOR CREATORS,
             DREAMERS, AND VISUAL STORYTELLERS
           </p>
           <button
             onClick={onExploreCollection}
-            className="mt-7 rounded-[28px] border-2 border-cyan-accent/90 bg-space-card px-7 py-3.5 text-[16px] font-bold tracking-[0.5px] text-[#84f2ff] shadow-[0_0_21px_2px_rgba(0,229,255,0.7)] transition-all duration-200 hover:scale-105"
+            className="mt-7 rounded-[28px] border-2 border-cyan-accent/90 bg-space-card px-7 py-3.5 text-[16px] font-bold tracking-[0.5px] text-[#b6ffd1] shadow-[0_0_21px_2px_rgba(57,255,136,0.7)] transition-all duration-200 hover:scale-105"
           >
             EXPLORE COLLECTION
           </button>

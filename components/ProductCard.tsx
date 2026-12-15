@@ -13,7 +13,7 @@ export default function ProductCard({ product }: { product: Product }) {
       className="group relative w-[300px] shrink-0 transition-transform duration-300 hover:-translate-y-2"
       style={{ transform: `rotate(${product.rotateDeg}deg)` }}
     >
-      <div className="relative h-[410px] w-full rounded-[15px] border border-cyan-accent/35 bg-space-card/60 shadow-[0px_14px_45px_6px_rgba(36,107,255,0.16)] backdrop-blur-[17.5px] transition-all duration-300 group-hover:border-cyan-accent/80 group-hover:shadow-[0_0_45px_10px_rgba(0,229,255,0.35)]">
+      <div className="relative h-[410px] w-full rounded-[15px] border border-cyan-accent/35 bg-space-card/60 shadow-[0px_14px_45px_6px_rgba(31,143,78,0.16)] backdrop-blur-[17.5px] transition-all duration-300 group-hover:border-cyan-accent/80 group-hover:shadow-[0_0_45px_10px_rgba(57,255,136,0.35)]">
         {/* makes the whole card clickable */}
         <Link
           href={`/product/${product.slug}`}
@@ -22,7 +22,7 @@ export default function ProductCard({ product }: { product: Product }) {
         />
 
         {/* badge */}
-        <div className="absolute -top-3 right-6 rounded-[11px] bg-cyan-accent px-4 py-1.5 shadow-[0_0_31px_0_rgba(0,229,255,0.44)]">
+        <div className="absolute -top-3 right-6 rounded-[11px] bg-cyan-accent px-4 py-1.5 shadow-[0_0_31px_0_rgba(57,255,136,0.44)]">
           <p className="text-[13px] font-extrabold tracking-[0.32px] text-black">
             {product.badge}
           </p>
@@ -51,7 +51,7 @@ export default function ProductCard({ product }: { product: Product }) {
           <div className="my-3 h-px w-full bg-white/15" />
           <button
             onClick={() => addItem(product, product.defaultSize, 1)}
-            className="relative z-20 pb-4 text-[17px] text-cyan-accent transition-all duration-200 hover:text-white hover:drop-shadow-[0_0_10px_rgba(0,229,255,0.9)]"
+            className="relative z-20 pb-4 text-[17px] text-cyan-accent transition-all duration-200 hover:text-white hover:drop-shadow-[0_0_10px_rgba(57,255,136,0.9)]"
           >
             Add to Cart
           </button>

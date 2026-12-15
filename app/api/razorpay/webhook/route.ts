@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { getPendingOrder, deletePendingOrder } from "@/lib/pendingOrders";
 import { appendOrderToSheet } from "@/lib/googleSheets";
+import { calculateOrderTotal } from "@/lib/pricing";
 
 // This endpoint is called by Razorpay's servers directly — not by the
 // customer's browser — the moment a payment is captured. That makes it
@@ -63,10 +64,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ received: true, note: "No pending order found — already processed or unknown order" });
   }
 
-  const totalInRupees = pending.items.reduce(
-    (sum, item) => sum + item.priceInRupees * item.quantity,
-    0
-  );
+  const totalInRupees = calculateOrderTotal(pending.items).total;
 
   const orderPayload = {
     razorpayOrderId,

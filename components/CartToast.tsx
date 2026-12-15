@@ -24,7 +24,7 @@ export default function CartToast() {
 
   return (
     <div
-      className={`fixed bottom-6 right-6 z-[1000] flex items-center gap-3 rounded-[14px] border border-cyan-accent/60 bg-space-card/95 px-5 py-4 shadow-[0_0_30px_rgba(0,229,255,0.35)] backdrop-blur-md transition-all duration-300 ${
+      className={`fixed bottom-6 right-6 z-[1000] flex items-center gap-3 rounded-[14px] border border-cyan-accent/60 bg-space-card/95 px-5 py-4 shadow-[0_0_30px_rgba(57,255,136,0.35)] backdrop-blur-md transition-all duration-300 ${
         visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
       }`}
     >

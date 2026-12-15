@@ -58,7 +58,7 @@ export async function appendOrderToSheet(order: {
   await sheets.spreadsheets.values.append({
     spreadsheetId: sheetId,
     range: "Orders!A:H",
-    valueInputOption: "USER_ENTERED",
+    valueInputOption: "RAW",
     requestBody: {
       values: [row],
     },

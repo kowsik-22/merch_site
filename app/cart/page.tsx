@@ -7,11 +7,9 @@ import { useRouter } from "next/navigation";
 import { useCart } from "@/lib/cart-context";
 
 export default function CartPage() {
-  const { items, removeItem, updateQuantity, subtotal, itemCount } = useCart();
+  const { items, removeItem, updateQuantity, subtotal, savings, total, itemCount } = useCart();
   const router = useRouter();
   const [discountCode, setDiscountCode] = useState("");
-
-  const total = subtotal; // hook discount logic in here once you have real codes
 
   return (
     <main className="relative overflow-hidden bg-space">
@@ -136,14 +134,23 @@ export default function CartPage() {
                 </span>
               </div>
 
+              {savings > 0 && (
+                <div className="mt-3 flex items-center justify-between text-[16px]">
+                  <span className="font-light text-cyan-accent">Combo offer savings</span>
+                  <span className="font-semibold text-cyan-accent">
+                    −₹{savings.toLocaleString("en-IN")}
+                  </span>
+                </div>
+              )}
+
               <div className="mt-5 flex gap-3 border-t border-white/15 pt-5">
                 <input
                   value={discountCode}
                   onChange={(e) => setDiscountCode(e.target.value)}
                   placeholder="Enter Discount Code"
-                  className="h-[54px] flex-1 rounded-[6px] border border-[#007599] bg-transparent px-4 text-[14px] text-white placeholder:text-white/50 focus:border-cyan-accent focus:outline-none"
+                  className="h-[54px] flex-1 rounded-[6px] border border-[#1c7a47] bg-transparent px-4 text-[14px] text-white placeholder:text-white/50 focus:border-cyan-accent focus:outline-none"
                 />
-                <button className="h-[53px] w-[129px] rounded-[6px] border-2 border-cyan-accent text-[19px] font-semibold tracking-[1px] text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] hover:bg-cyan-accent hover:text-black">
+                <button className="h-[53px] w-[129px] rounded-[6px] border-2 border-cyan-accent text-[19px] font-semibold tracking-[1px] text-white shadow-[0_0_20px_rgba(57,255,136,0.5)] hover:bg-cyan-accent hover:text-black">
                   APPLY
                 </button>
               </div>
@@ -164,7 +171,7 @@ export default function CartPage() {
 
               <button
                 onClick={() => router.push("/checkout")}
-                className="mt-7 flex h-[69px] w-full items-center justify-center gap-3 rounded-[16px] border-2 border-cyan-accent bg-black text-[20px] font-extrabold tracking-[0.8px] text-white shadow-[0_0_38px_rgba(0,229,255,0.4)] transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(0,229,255,0.7)] hover:brightness-125"
+                className="mt-7 flex h-[69px] w-full items-center justify-center gap-3 rounded-[16px] border-2 border-cyan-accent bg-black text-[20px] font-extrabold tracking-[0.8px] text-white shadow-[0_0_38px_rgba(57,255,136,0.4)] transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(57,255,136,0.7)] hover:brightness-125"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                   <rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" strokeWidth="1.6" />

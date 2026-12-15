@@ -9,14 +9,14 @@ const config: Config = {
     extend: {
       colors: {
         space: {
-          DEFAULT: "#010d20",
-          card: "#071a33",
+          DEFAULT: "#020b06",
+          card: "#0a1f13",
         },
         cyan: {
-          accent: "#00e5ff",
+          accent: "#39ff88",
         },
         blue: {
-          accent: "#246bff",
+          accent: "#1f8f4e",
         },
       },
       fontFamily: {

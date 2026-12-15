@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "@/lib/cart-context";
+import MusicToggle from "@/components/MusicToggle";
 
 const NAV_LINKS = [
   { label: "HOME", href: "/" },
@@ -34,7 +35,7 @@ export default function Navbar() {
           <Link
             key={link.label}
             href={link.href}
-            className="relative text-[18px] font-semibold tracking-[2.5px] text-white/90 transition-all duration-200 hover:text-cyan-accent hover:drop-shadow-[0_0_8px_rgba(0,229,255,0.8)] lg:text-[20px]"
+            className="relative text-[18px] font-semibold tracking-[2.5px] text-white/90 transition-all duration-200 hover:text-cyan-accent hover:drop-shadow-[0_0_8px_rgba(57,255,136,0.8)] lg:text-[20px]"
           >
             {link.label}
           </Link>
@@ -42,17 +43,18 @@ export default function Navbar() {
         <a
           href="#site-footer"
           onClick={scrollToFooter}
-          className="relative text-[18px] font-semibold tracking-[2.5px] text-white/90 transition-all duration-200 hover:text-cyan-accent hover:drop-shadow-[0_0_8px_rgba(0,229,255,0.8)] lg:text-[20px]"
+          className="relative text-[18px] font-semibold tracking-[2.5px] text-white/90 transition-all duration-200 hover:text-cyan-accent hover:drop-shadow-[0_0_8px_rgba(57,255,136,0.8)] lg:text-[20px]"
         >
           CONTACT
         </a>
       </nav>
 
       <div className="flex items-center gap-5">
+        <MusicToggle />
         <Link
           href="/cart"
           aria-label="Cart"
-          className="group relative text-white/90 transition-all duration-200 hover:text-cyan-accent hover:drop-shadow-[0_0_12px_rgba(0,229,255,0.9)]"
+          className="group relative text-white/90 transition-all duration-200 hover:text-cyan-accent hover:drop-shadow-[0_0_12px_rgba(57,255,136,0.9)]"
         >
           <svg
             width="34"
@@ -72,7 +74,7 @@ export default function Navbar() {
             <circle cx="18" cy="21" r="1.3" fill="currentColor" />
           </svg>
           {itemCount > 0 && (
-            <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-cyan-accent text-[10px] font-bold text-black shadow-[0_0_10px_rgba(0,229,255,0.8)]">
+            <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-cyan-accent text-[10px] font-bold text-black shadow-[0_0_10px_rgba(57,255,136,0.8)]">
               {itemCount}
             </span>
           )}

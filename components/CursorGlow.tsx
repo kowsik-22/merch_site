@@ -48,13 +48,13 @@ export default function CursorGlow() {
         className="absolute left-0 top-0 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 mix-blend-screen"
         style={{
           background:
-            "radial-gradient(circle, rgba(0,229,255,0.5) 0%, rgba(0,229,255,0) 70%)",
+            "radial-gradient(circle, rgba(57,255,136,0.5) 0%, rgba(57,255,136,0) 70%)",
         }}
       />
       {/* sharp core dot */}
       <div
         ref={dotRef}
-        className="absolute left-0 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-accent shadow-[0_0_8px_rgba(0,229,255,0.9)]"
+        className="absolute left-0 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-accent shadow-[0_0_8px_rgba(57,255,136,0.9)]"
       />
     </div>
   );

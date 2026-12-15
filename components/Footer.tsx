@@ -51,7 +51,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.name}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-accent/40 text-white/80 transition-all duration-200 hover:border-cyan-accent hover:text-cyan-accent hover:shadow-[0_0_16px_rgba(0,229,255,0.6)]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-accent/40 text-white/80 transition-all duration-200 hover:border-cyan-accent hover:text-cyan-accent hover:shadow-[0_0_16px_rgba(57,255,136,0.6)]"
               >
                 {social.icon}
               </a>
@@ -90,6 +90,11 @@ export default function Footer() {
             <li>
               <a href="tel:+917010748993" className="transition-colors hover:text-cyan-accent">
                 +91 70107 48993
+              </a>
+            </li>
+            <li>
+              <a href="tel:+916380755032" className="transition-colors hover:text-cyan-accent">
+                +91 63807 55032
               </a>
             </li>
             <li>Trichy, India</li>

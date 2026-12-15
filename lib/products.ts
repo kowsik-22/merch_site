@@ -14,6 +14,8 @@ export type Product = {
   defaultSize: string;
   color: string;
   enabled: boolean; // set to false to hide a product from the whole site
+  comboOffer?: { quantity: number; priceInRupees: number };
+  sizeChart?: string;
 };
 
 // Images live in /public/products (see IMAGES.md for the exact filenames).
@@ -23,7 +25,7 @@ const allProducts: Product[] = [
     enabled: true,
     slug: "doomsday-oversized-tee",
     name: "DOOMSDAY OVERSIZED TEE",
-    priceInRupees: 475,
+    priceInRupees: 499,
     badge: "LIMITED",
     image:
       "/products/core-tee-front.png",
@@ -38,7 +40,9 @@ const allProducts: Product[] = [
     ],
     sizes: ["S", "M", "L", "XL", "XXL"],
     defaultSize: "M",
-    color: "COSMIC BLUE",
+    color: "BLACK",
+    comboOffer: { quantity: 2, priceInRupees: 969 },
+    sizeChart: "/products/size-chart.png",
   },
   {
     id: "hoodie",

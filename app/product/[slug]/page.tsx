@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getProductBySlug } from "@/lib/products";
 import { useCart } from "@/lib/cart-context";
+import SizeChartModal from "@/components/SizeChartModal";
 
 export default function ProductDetailPage() {
   const params = useParams<{ slug: string }>();
@@ -22,6 +23,7 @@ export default function ProductDetailPage() {
   );
   const [quantity, setQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
+  const [showSizeChart, setShowSizeChart] = useState(false);
 
   if (!product) {
     return (
@@ -58,8 +60,8 @@ export default function ProductDetailPage() {
                   onClick={() => setSelectedImage(thumb)}
                   className={`relative h-[126px] w-[110px] shrink-0 overflow-hidden rounded-[16px] border transition ${
                     selectedImage === thumb
-                      ? "border-cyan-accent shadow-[0_0_20px_rgba(0,229,255,0.4)]"
-                      : "border-[#007599]/60"
+                      ? "border-cyan-accent shadow-[0_0_20px_rgba(57,255,136,0.4)]"
+                      : "border-[#1c7a47]/60"
                   }`}
                 >
                   <Image
@@ -72,7 +74,7 @@ export default function ProductDetailPage() {
                 </button>
               ))}
             </div>
-            <div className="relative h-[600px] w-full max-w-[560px] overflow-hidden rounded-[22px] border border-cyan-accent/50 bg-space-card/40 shadow-[0_0_60px_rgba(0,229,255,0.1)]">
+            <div className="relative h-[600px] w-full max-w-[560px] overflow-hidden rounded-[22px] border border-cyan-accent/50 bg-space-card/40 shadow-[0_0_60px_rgba(57,255,136,0.1)]">
               <Image
                 src={selectedImage}
                 alt={product.name}
@@ -86,24 +88,38 @@ export default function ProductDetailPage() {
 
           {/* details */}
           <div className="pt-2">
-            <p className="text-[18px] font-bold tracking-[1px] text-[#2f9fe8]">
+            <p className="text-[18px] font-bold tracking-[1px] text-[#4ade80]">
               NEW ARRIVAL
             </p>
-            <h1 className="mt-3 text-[44px] font-bold leading-[1.05] text-white sm:text-[56px] lg:text-[64px]">
+            <h1 className="mt-3 text-[30px] font-bold leading-[1.1] text-white sm:text-[36px] lg:text-[42px]">
               {product.name}
             </h1>
 
-            <div className="mt-8 rounded-[11px] bg-gradient-to-r from-cyan-accent/20 to-fuchsia-900/20 px-6 py-5 shadow-[inset_0_0_20px_rgba(54,183,244,0.15)]">
+            <div className="mt-8 rounded-[11px] bg-gradient-to-r from-cyan-accent/20 to-emerald-900/20 px-6 py-5 shadow-[inset_0_0_20px_rgba(57,255,136,0.15)]">
               <p className="text-[28px] font-extrabold text-white">
                 ₹{product.priceInRupees.toLocaleString("en-IN")}
               </p>
+              {product.comboOffer && (
+                <p className="mt-2 text-[15px] font-semibold tracking-[0.5px] text-cyan-accent">
+                  COMBO OFFER: BUY {product.comboOffer.quantity} FOR ₹
+                  {product.comboOffer.priceInRupees.toLocaleString("en-IN")}
+                </p>
+              )}
             </div>
 
             {product.sizes.length > 1 || product.sizes[0] !== "ONE SIZE" ? (
               <div className="mt-8">
-                <p className="text-[16px] font-bold tracking-[1px] text-white">
-                  SIZE
-                </p>
+                  <div className="flex items-center justify-between">
+                  <p className="text-[16px] font-bold tracking-[1px] text-white">SIZE</p>
+                  {product.sizeChart && (
+                    <button
+                      onClick={() => setShowSizeChart(true)}
+                      className="text-[14px] font-semibold tracking-[1px] text-cyan-accent underline underline-offset-4 transition hover:text-white"
+                    >
+                      SIZE CHART
+                    </button>
+                  )}
+                </div>
                 <div className="mt-4 flex flex-wrap gap-3">
                   {product.sizes.map((size) => (
                     <button
@@ -149,7 +165,7 @@ export default function ProductDetailPage() {
 
             <button
               onClick={handleAddToCart}
-              className="mt-10 flex h-[69px] w-full max-w-[430px] items-center justify-center gap-3 rounded-[16px] border-2 border-cyan-accent bg-black text-[18px] font-extrabold tracking-[0.6px] text-white shadow-[0_0_38px_rgba(0,229,255,0.4)] transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(0,229,255,0.7)] hover:brightness-125"
+              className="mt-10 flex h-[69px] w-full max-w-[430px] items-center justify-center gap-3 rounded-[16px] border-2 border-cyan-accent bg-black text-[18px] font-extrabold tracking-[0.6px] text-white shadow-[0_0_38px_rgba(57,255,136,0.4)] transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(57,255,136,0.7)] hover:brightness-125"
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                 <rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" strokeWidth="1.6" />
@@ -169,6 +185,15 @@ export default function ProductDetailPage() {
           </div>
         </div>
       </div>
+
+      {product.sizeChart && (
+        <SizeChartModal
+          image={product.sizeChart}
+          open={showSizeChart}
+          onClose={() => setShowSizeChart(false)}
+        />
+      )}
+
     </main>
   );
 }

@@ -8,6 +8,7 @@ import {
   ReactNode,
 } from "react";
 import { Product } from "@/lib/products";
+import { calculateOrderTotal } from "@/lib/pricing";
 
 export type CartItem = {
   cartItemId: string; // unique per product+size+color combo
@@ -27,7 +28,9 @@ type CartContextValue = {
   removeItem: (cartItemId: string) => void;
   updateQuantity: (cartItemId: string, quantity: number) => void;
   itemCount: number;
-  subtotal: number;
+  subtotal: number; // before any combo offer
+  savings: number; // saved through combo offers
+  total: number; // what the customer pays
   notification: CartNotification | null;
   dismissNotification: () => void;
 };
@@ -77,11 +80,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [items]
   );
 
-  const subtotal = useMemo(
+  const { subtotal, savings, total } = useMemo(
     () =>
-      items.reduce(
-        (sum, i) => sum + i.product.priceInRupees * i.quantity,
-        0
+      calculateOrderTotal(
+        items.map((i) => ({
+          productId: i.product.id,
+          quantity: i.quantity,
+          priceInRupees: i.product.priceInRupees,
+        }))
       ),
     [items]
   );
@@ -95,6 +101,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         updateQuantity,
         itemCount,
         subtotal,
+        savings,
+        total,
         notification,
         dismissNotification,
       }}
