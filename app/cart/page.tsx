@@ -143,18 +143,6 @@ export default function CartPage() {
                 </div>
               )}
 
-              <div className="mt-5 flex gap-3 border-t border-white/15 pt-5">
-                <input
-                  value={discountCode}
-                  onChange={(e) => setDiscountCode(e.target.value)}
-                  placeholder="Enter Discount Code"
-                  className="h-[54px] flex-1 rounded-[6px] border border-[#1c7a47] bg-transparent px-4 text-[14px] text-white placeholder:text-white/50 focus:border-cyan-accent focus:outline-none"
-                />
-                <button className="h-[53px] w-[129px] rounded-[6px] border-2 border-cyan-accent text-[19px] font-semibold tracking-[1px] text-white shadow-[0_0_20px_rgba(57,255,136,0.5)] hover:bg-cyan-accent hover:text-black">
-                  APPLY
-                </button>
-              </div>
-
               <div className="mt-6 flex items-start justify-between border-t border-white/15 pt-5">
                 <div>
                   <p className="text-[19px] font-semibold text-white">

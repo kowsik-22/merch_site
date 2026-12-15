@@ -146,7 +146,7 @@ export default function CheckoutPage() {
               {/* customer + shipping form */}
               <div className="rounded-[22px] border border-cyan-accent/50 bg-space-card/40 p-8">
                 <p className="text-[20px] font-semibold text-white">
-                  CONTACT & SHIPPING DETAILS
+                  CONTACT DETAILS
                 </p>
 
                 <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">

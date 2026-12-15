@@ -115,19 +115,15 @@ export default function Hero({
         </div>
 
         <div className="relative">
-          <p className="text-[16px] font-semibold tracking-[3px] text-cyan-accent sm:text-[20px]">
-            MERCHANDISE
-          </p>
           <h2 className="mt-3 text-[44px] font-bold leading-[1.09] tracking-[-1px] text-white sm:text-[64px]">
             WEAR THE
             <br />
             GRAPHIQUE
             <br />
-            UNIVERSE
+            MERCH
           </h2>
           <p className="mt-5 max-w-xl text-[14px] font-semibold leading-[1.4] text-[#9bb8a5] sm:text-[18px]">
-            EXPLORE THE LIMITED COSMIC-INSPIRED MERCHANDISE DESIGNED FOR CREATORS,
-            DREAMERS, AND VISUAL STORYTELLERS
+          A collection of original designs, brought to life by the creative minds of Graphique. More than merch — it's creativity you can wear.
           </p>
           <button
             onClick={onExploreCollection}
